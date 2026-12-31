@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Wind Turbine</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 40px; max-width: 640px; margin: 0 auto; background-color: lightblue; }
+    #blades { font-size: 120px; display: inline-block; margin: 20px; }
+    #power { font-size: 28px; font-weight: bold; color: green; }
+    .how-to { color: #334155; font-size: 16px; margin-bottom: 10px; }
+    .note { background: #f1f5f9; border-radius: 10px; padding: 16px; margin-top: 24px; line-height: 1.5; text-align: left; }
+    .note h2 { margin-top: 0; font-size: 18px; }
+    .note ul { margin: 8px 0 12px; padding-left: 20px; }
+  </style>
+</head>
+<body>
+
+  <h1>Wind Turbine</h1>
+  <p class="how-to"><strong>How to use:</strong> Drag the wind speed slider left or right to change the wind and watch the turbine spin faster and produce more power.</p>
+
+  <div id="blades">🌀</div>
+  <br>
+  <label>Wind Speed: <input id="wind" type="range" min="0" max="20" value="5"></label>
+  <p id="power">Power: 25 kW</p>
+
+  <div class="note" id="explanation">
+    <h2>How Much Power Does the Turbine Produce?</h2>
+    <p>Power is measured in kilowatts (kW). 1 kilowatt equals 1,000 watts.</p>
+    <p>The number above shows how much electricity the wind turbine is producing right now.</p>
+    <p>For example:</p>
+    <ul>
+      <li>A phone charger uses about 0.01 kW.</li>
+      <li>A laptop charger uses about 0.06 kW.</li>
+      <li>A household light bulb uses about 0.01–0.1 kW.</li>
+    </ul>
+    <p>The stronger the wind, the faster the turbine spins and the more electricity it can produce.</p>
+  </div>
+
+  <script>
+    const slider = document.getElementById("wind");
+    const blades = document.getElementById("blades");
+    const power = document.getElementById("power");
+    let angle = 0;
+
+    function spin() {
+      const speed = slider.value;
+      angle = angle + (speed * 0.8);
+      blades.style.transform = `rotate(${angle}deg)`;
+      power.textContent = "Power: " + (speed * speed) + " kW";
+      requestAnimationFrame(spin);
+    }
+
+    spin();
+  </script>
+
+</body>
+</html>
+
